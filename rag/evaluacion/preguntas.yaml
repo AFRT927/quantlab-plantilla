@@ -1,0 +1,3 @@
+# Banco de evaluación de la biblioteca (ADR-0028). Versionado.
+# La skill wiki-ingest agrega 3-5 preguntas por capítulo ingerido. Medir: `lab biblioteca evaluar`.
+preguntas: []

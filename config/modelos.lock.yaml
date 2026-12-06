@@ -1,0 +1,124 @@
+# Modelos de la biblioteca con versión fijada (ADR-0028). GENERADO por `lab biblioteca modelos`.
+# Versionado: todos los PCs descargan exactamente estas revisiones y verifican cada SHA256.
+modelos:
+  BAAI--bge-m3:
+    archivos:
+      .gitattributes: 7363a8ebd782ede400e72bb3e88c19248478eb6f280a7376d398fc2f22707b9a
+      1_Pooling/config.json: e54c164a07274f2eb45bb724f54a79d1efcc90c41573887cd9a29aeee0597352
+      README.md: 0b81ccf9134e5874d620a86e6905062ea999e779c34eb1a7e65eaeb7fe00e450
+      config.json: 26159e7ad065073448460117eb24b7a4572f6f4e78eadff65dc0a11c052449fa
+      config_sentence_transformers.json: 1eef72430e7194a1e59680e635aed81ffa083f05668dbc5bb1c56c04c0999c38
+      modules.json: 84e40c8e006c9b1d6c122e02cba9b02458120b5fb0c87b746c41e0207cf642cf
+      pytorch_model.bin: b5e0ce3470abf5ef3831aa1bd5553b486803e83251590ab7ff35a117cf6aad38
+      sentence_bert_config.json: eb9b44b13c0f52a3b3685c3b1cbdea1ba8b04bea123b98f61610048940776eb1
+      sentencepiece.bpe.model: cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865
+      special_tokens_map.json: 8c785abebea9ae3257b61681b4e6fd8365ceafde980c21970d001e834cf10835
+      tokenizer.json: 21106b6d7dab2952c1d496fb21d5dc9db75c28ed361a05f5020bbba27810dd08
+      tokenizer_config.json: a62b2b6784f990259fddef5f16388693a8043be4f69179e6a5257eeb3f9abac4
+    fijado: '2026-12-03'
+    licencia: mit
+    repo: BAAI/bge-m3
+    revision: 5617a9f61b028005a4858fdac845db406aefb181
+  BAAI--bge-reranker-v2-m3:
+    archivos:
+      .gitattributes: 34448b82c17d60fec9b65b1f093c115ddbaadc04beb1b0140b6bfed2e012a930
+      README.md: c887aa6dd2598f908bf0582ca7068cc816585c7a1b6a07df305b631ede0cb174
+      config.json: 13dcd6c31d9fec9d1d8e158702072f62d7fa7d312a64b9fe057bec9a08cfe41a
+      model.safetensors: d9e3e081faff1eefb84019509b2f5558fd74c1a05a2c7db22f74174fcedb5286
+      sentencepiece.bpe.model: cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865
+      special_tokens_map.json: 8c785abebea9ae3257b61681b4e6fd8365ceafde980c21970d001e834cf10835
+      tokenizer.json: 69564b696052886ed0ac63fa393e928384e0f8caada38c1f4864a9bfbf379c15
+      tokenizer_config.json: 7e4c1cc848840aeccdd763458c18dd525eb0f795c992e00ebe9c28554e7db2d4
+    fijado: '2026-12-03'
+    licencia: apache-2.0
+    repo: BAAI/bge-reranker-v2-m3
+    revision: 953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e
+  docling/HuggingFaceTB--SmolVLM-256M-Instruct:
+    archivos:
+      .gitattributes: 11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361
+      README.md: 0b687c656b2587d84cb85003825746f8b3a08497dff4ed51b54b1090719fa512
+      added_tokens.json: 74135b8664b56088c0006f1c8e848d79a8eba003411f72ebf1dc2ee96227be3a
+      chat_template.json: 12462caec000542ca1bb73cd0ba25aaf320d90335fc46731fa6a8355ea34bd26
+      config.json: b70fb4bfde88df9eeebc9d8ff523733b8bf70d6c9b06c610325960e06ae9db52
+      generation_config.json: 067a2a54e5f87162ecac6e0e911cc4665fc8f7f3324794ecbac0f76badb56636
+      merges.txt: 0b54e8aa4e53d5383e2e4bc635a56b43f9647f7b13832d5d9ecd8f82dac4f510
+      model.safetensors: 74dea5904032e5ae99a2e0eef5179e6ac0f1dedc3ab0c7c2a5d4d387c843203e
+      preprocessor_config.json: 6cb6e36d6fcb88ca1502c4a26750715dc3e7dedddc9a8f17b27d8d167d1457e7
+      processor_config.json: e7bff42da73ae9eec9042ef20e066e11f1ee20f025358ff79131e3c0fb549b46
+      special_tokens_map.json: aa0ff906077086dfa9734a7f97f68c825877a48f9468807be65504495cdeef09
+      tokenizer.json: 5ece781dc8d2b2f3e2f289ca0ae50b17cfc27dd27bfe7971bb8241e0b964331a
+      tokenizer_config.json: 8a68fb58021bc3df79d70f3d5fa79d2e709083872be1f6965cc9bcd12f3ba66a
+      vocab.json: 82b84012e3add4d01d12ba14442026e49b8cbbaead1f79ecf3d919784f82dc79
+    fijado: '2026-12-03'
+    licencia: apache-2.0
+    repo: HuggingFaceTB/SmolVLM-256M-Instruct
+    revision: d039ab0d4b9311b617e8ffec1d06c8464364aeb3
+  docling/RapidOcr:
+    archivos:
+      PP-OCRv6_det_small.onnx: 090f04abcd9d9a7498bc4ebf677e4cb9bdce1fe4197ddb7e529f1ef44e1ff94f
+      PP-OCRv6_det_small.pth: fbdc74c97ea7b770ab22cbdc1bba01a52bdf1975efcf3442057356d622b05d54
+      PP-OCRv6_rec_small.onnx: 6f327246b50388f3c176ae304bd95767ea6dc0c9ae92153ef8cbe210b3c14884
+      PP-OCRv6_rec_small.pth: 0107b2ad694ccc9b1db7cf9ed3ffbc93d1795d9e08d9cf823127243a87bce516
+      ch_ppocr_mobile_v2.0_cls_mobile.onnx: e47acedf663230f8863ff1ab0e64dd2d82b838fceb5957146dab185a89d6215c
+      ch_ppocr_mobile_v2.0_cls_mobile.pth: bfe13860824b3365c0c7f7ccfcddc8ff11645c60051739ff18bc9913f60c98e1
+      ppocrv6_dict.txt: b5f2bfe2bdd9448429e3e82b51c789775d9b42f2403d082b00662eb77e401c5d
+    fijado: '2026-12-03'
+    licencia: apache-2.0
+    repo: null
+    revision: null
+  docling/docling-project--CodeFormulaV2:
+    archivos:
+      .gitattributes: 11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361
+      README.md: 684604c08aa8cc32b3d65049bc9794b57f3fc510953148ad3ba61d35f60bef9a
+      added_tokens.json: 002686b2efb9535c359458cd1121de8e1b58e67426a46e2bd4425843766a3a5e
+      chat_template.json: c9d21553af689882ac89ad8e8412164662d1605f6595119664e85626df7be421
+      config.json: 98f55cfe07dd168f9fab1f1eec35f754b23631ea1a9a7c9759b1b7cb41ab76b1
+      generation_config.json: b17f1890b2b2baf172761c9c4d6eb956482ffa05964f357e67544ec998c9851f
+      model.safetensors: 4b04e77af34c4e682a7ab1617628340d658f3c3dcd12456dd2a7fff805cf79d2
+      preprocessor_config.json: 6cb6e36d6fcb88ca1502c4a26750715dc3e7dedddc9a8f17b27d8d167d1457e7
+      processor_config.json: e7bff42da73ae9eec9042ef20e066e11f1ee20f025358ff79131e3c0fb549b46
+      special_tokens_map.json: 1b17e900a73384d256db6f1a7591fd0d95c09e6aede680022b047386b97afcba
+      tokenizer.json: 5ec5d3780a2e01b140cf34f023eb600263855a99aacdc3eb0f2600d7b1b4ac96
+      tokenizer_config.json: 37a0e94be9c9ab5197b2188e61cf764bbc015f45261013881fe37bd2fe8599e6
+      vocab.json: 8922f7e91084b9862d270c16ce1027071214aa252a1567a4b410f952101005fc
+    fijado: '2026-12-03'
+    licencia: cdla-permissive-2.0
+    repo: docling-project/CodeFormulaV2
+    revision: ecedbe111d15c2dc60bfd4a823cbe80127b58af4
+  docling/docling-project--docling-layout-heron:
+    archivos:
+      .gitattributes: 11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361
+      README.md: 175700839bc7808eac6af1d0c23e4f483606ab2276fe01122f4093e61a1a65b6
+      config.json: fdea30805ce2f5666b147fca941dcdd27ad468e27d6ed21902207d3da056a97d
+      docling_heron_400.png: e7f78610372b32a7938e480d2c7fa1c3037ee170bd82282a5bd026232f6e6f9e
+      model.safetensors: 00333a43451945aaf89db8ca9c0a17e75d1537c17db60fdb91aa95f4c7929e0c
+      preprocessor_config.json: cd38cd59999e7a95d68e487fbe5132df3d4e5c32a0836add57e6126ba0c4eaf1
+    fijado: '2026-12-03'
+    licencia: apache-2.0
+    repo: docling-project/docling-layout-heron
+    revision: 8f39ad3c0b4c58e9c2d2c84a38465abf757272d8
+  docling/docling-project--docling-layout-heron-onnx:
+    archivos:
+      .gitattributes: 11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361
+      README.md: 48de0f07390f6823a225ce8aab348e7b57408534b56b71f1433ed6280456597f
+      config.json: c6e67b6cdf64fa245779d0409bb994aa96e8c1790e15ec07a65843628e232180
+      model.onnx: 59c81a3a2923042d85034ffc487f8f47e4854117e879aef89b2b9f728fb4922a
+      preprocessor_config.json: 54d086cf0d7d371f7fac36e5d3a0dae31e211298affc816106cc376506799d58
+    fijado: '2026-12-03'
+    licencia: apache-2.0
+    repo: docling-project/docling-layout-heron-onnx
+    revision: 40bde044036bb181c130ddf6c51792187268748f
+  docling/docling-project--docling-models:
+    archivos:
+      .gitattributes: 360aba3ff7ce75396f13f0a77925fe9e79997e8d4bac064595ebb00c82700386
+      .gitignore: b44b404189eaff3631c470946e7350c2e88cead304d332a8ad50325e6f56e95d
+      README.md: d17f233378eff1240b623b36da76ee8b40afcca05d505949713bf03f7e00822a
+      config.json: 9c34024dc28ff47b75818f415e769809798c29bf9bde6f2ccc63a4acb62396d9
+      model_artifacts/tableformer/accurate/tableformer_accurate.safetensors: 2a7d6c924b3cd12fb99a09280ca9c33a89c5d60b93253617d2e088c1a40374d9
+      model_artifacts/tableformer/accurate/tm_config.json: 984e122ceb8ccf84d84c9d2882f6f2302a44b4f1e577babd6289892c36f3cffd
+      model_artifacts/tableformer/fast/tableformer_fast.safetensors: 3119563aab5a7c96fda4d621119b63fd8806272b86c30936d15507616422f718
+      model_artifacts/tableformer/fast/tm_config.json: dca6762508dddfae6d57d6cb4ef822c6000119dff0f3b6489db7413118c2622a
+    fijado: '2026-12-03'
+    licencia: cdla-permissive-2.0
+    repo: docling-project/docling-models
+    revision: fc0f2d45e2218ea24bce5045f58a389aed16dc23

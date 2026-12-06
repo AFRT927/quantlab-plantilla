@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "quantlab-mt5": {
+      "command": "cmd",
+      "args": [
+        "/c",
+        "${CLAUDE_PROJECT_DIR:-.}\\lab.cmd",
+        "mcp"
+      ]
+    },
+    "quantlab-biblioteca": {
+      "command": "cmd",
+      "args": [
+        "/c",
+        "${CLAUDE_PROJECT_DIR:-.}\\lab.cmd",
+        "mcp-biblioteca"
+      ]
+    }
+  }
+}

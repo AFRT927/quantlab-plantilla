@@ -1,0 +1,48 @@
+# Pruebas automáticas en Windows en cada cambio (ADR-0030). Usan MetaTrader y modelos simulados:
+# no necesitan cuentas, credenciales ni descargas de modelos.
+name: Pruebas en Windows
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    env:
+      PYTHONIOENCODING: utf-8
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Entorno research (qlcore y herramienta lab)
+        run: uv sync --project envs/research --frozen
+
+      - name: Entorno rag (biblioteca)
+        run: uv sync --project envs/rag --frozen
+
+      - name: Revisor de secretos sobre todo el repositorio
+        shell: pwsh
+        run: |
+          $env:QUANTLAB_ROOT = "$PWD"
+          $env:PYTHONPATH = "$PWD\tools\lab\src"
+          git ls-files | Out-File -Encoding utf8 archivos.txt
+          envs\research\.venv\Scripts\python.exe -c "import sys; from lab import seguridad as s; r=[l.strip() for l in open('archivos.txt', encoding='utf-8-sig') if l.strip()]; h=s.revisar(r); print('\n'.join(h) or 'sin posibles secretos'); sys.exit(1 if h else 0)"
+
+      - name: Pruebas de qlcore (MetaTrader simulado)
+        run: envs\research\.venv\Scripts\python.exe -m pytest libs\qlcore\tests -q -p no:cacheprovider
+
+      - name: Pruebas de qlrag (modelos simulados)
+        run: envs\rag\.venv\Scripts\python.exe -m pytest libs\qlrag\tests -q -p no:cacheprovider
+
+      - name: Pruebas de la herramienta lab
+        run: envs\research\.venv\Scripts\python.exe -m pytest tools\lab\tests -q -p no:cacheprovider

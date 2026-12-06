@@ -1,0 +1,9 @@
+#!/bin/sh
+# QuantLab (ADR-0030): revisor de secretos antes de cada commit. Lo activa el instalador
+# (git config core.hooksPath .githooks). Bloquea el commit si encuentra posibles secretos.
+ROOT="$(git rev-parse --show-toplevel)"
+if [ ! -x "$ROOT/.tools/bin/uv.exe" ] && [ ! -x "$ROOT/.tools/bin/uv" ]; then
+  echo "[QuantLab] Aviso: sin toolchain no se pudo revisar si hay secretos (ejecuta QuantLab-Setup.cmd)." >&2
+  exit 0
+fi
+exec "$ROOT/lab" seguridad revisar

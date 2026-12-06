@@ -1,0 +1,9 @@
+# Configuración de la biblioteca (ADR-0028). Versionada: viaja a cualquier PC.
+# Cambiarla con `lab biblioteca configurar` o desde la app de administración.
+perfil: completa
+modelo_embeddings: BAAI/bge-m3
+modelo_reordenador: BAAI/bge-reranker-v2-m3
+paginas_por_lote: 10
+fragmento_caracteres: 1800
+candidatos: 40
+reordenar: 20

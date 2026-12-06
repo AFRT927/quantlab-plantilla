@@ -1,0 +1,54 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./.env)",
+      "Read(./secrets/_tmp*)",
+      "Bash(sops -d:*)",
+      "Bash(sops --decrypt:*)",
+      "Bash(sops decrypt:*)",
+      "Bash(git push --force:*)",
+      "Bash(./lab secrets set-mt5:*)",
+      "Bash(lab secrets set-mt5:*)",
+      "Bash(lab.cmd secrets set-mt5:*)",
+      "Bash(./lab secrets rotate:*)",
+      "Bash(lab secrets rotate:*)",
+      "Bash(lab.cmd secrets rotate:*)",
+      "Edit(./experiments/**/autorizaciones.yaml)",
+      "Write(./experiments/**/autorizaciones.yaml)",
+      "Edit(./experiments/**/usos.yaml)",
+      "Write(./experiments/**/usos.yaml)",
+      "Edit(./experiments/**/params.yaml)",
+      "Edit(./experiments/**/preregistro.md)",
+      "Edit(./experiments/**/diagnosticos/**)",
+      "Write(./experiments/**/diagnosticos/**)",
+      "Edit(./experiments/**/cierre.yaml)",
+      "Write(./experiments/**/cierre.yaml)"
+    ],
+    "ask": [
+      "Bash(./lab exp autorizar:*)",
+      "Bash(lab exp autorizar:*)",
+      "Bash(lab.cmd exp autorizar:*)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR/lab\" doctor --brief || true",
+            "timeout": 120
+          }
+        ]
+      }
+    ]
+  },
+  "env": {
+    "MCP_TIMEOUT": "120000"
+  },
+  "enableAllProjectMcpServers": false,
+  "enabledMcpjsonServers": [
+    "quantlab-mt5",
+    "quantlab-biblioteca"
+  ]
+}

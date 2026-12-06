@@ -1,0 +1,48 @@
+# --- Toolchain local (se descarga y verifica desde toolchain.json) ---
+.tools/
+
+# --- Entornos (se reconstruyen con `lab sync`) ---
+.venv/
+**/.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# --- Secretos: solo se versionan los archivos CIFRADOS ---
+.env
+*.age.key
+keys.txt
+secrets/_tmp*
+secrets/*.plain.*
+
+# --- Específico de cada PC (se regenera) ---
+config/terminals.yaml
+config/local.yaml
+config/registry.yaml
+
+# --- Datos pesados ---
+data/**
+!data/.gitkeep
+experiments/*/artifacts/
+
+# --- Libros: fuera de git por defecto (tamaño + derechos de autor) ---
+vault/raw/libros/**
+!vault/raw/libros/.gitkeep
+vault/raw/_procesado/**
+!vault/raw/_procesado/.gitkeep
+
+# --- Obsidian: estado de la interfaz ---
+vault/.obsidian/workspace*.json
+vault/.obsidian/cache
+vault/.trash/
+
+# Estado de la interfaz de Jupyter (preferencias sí se versionan)
+config/jupyter/lab/workspaces/
+config/jupyter/migrated
+
+# --- Biblioteca (Fase 4): derivados por PC; viajan en el respaldo, no en git ---
+rag/indice/
+rag/comparacion/
+rag/.huellas.json
+rag/.procesando.lock
+rag/progreso.json

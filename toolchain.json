@@ -1,0 +1,27 @@
+{
+  "_comentario": "Toolchain hermético de QuantLab. Versiones fijas y verificadas por SHA256. Cambiar solo vía ADR.",
+  "python": "3.12.12",
+  "tools": {
+    "uv": {
+      "version": "0.13.4",
+      "url": "https://github.com/astral-sh/uv/releases/download/0.13.4/uv-x86_64-pc-windows-msvc.zip",
+      "sha256": "ccec7508a07d9933d7cb1261880633efcf1f30d6e6eddab21823f1dae6f23225",
+      "type": "zip",
+      "files": { "uv.exe": "uv.exe", "uvx.exe": "uvx.exe" }
+    },
+    "age": {
+      "version": "1.2.1",
+      "url": "https://github.com/FiloSottile/age/releases/download/v1.2.1/age-v1.2.1-windows-amd64.zip",
+      "sha256": "46db0db71f146061f7c8fffa912cb806aef1bc8450e27a3abc1744f0591b89fb",
+      "type": "zip",
+      "files": { "age/age.exe": "age.exe", "age/age-keygen.exe": "age-keygen.exe" }
+    },
+    "sops": {
+      "version": "3.13.2",
+      "url": "https://github.com/getsops/sops/releases/download/v3.13.2/sops-v3.13.2.amd64.exe",
+      "sha256": "cb6fec76e23cb4ac56771ac38472b0fe1ba79a849bf2200aeda7c9467a045b7b",
+      "type": "exe",
+      "files": { "sops.exe": "sops.exe" }
+    }
+  }
+}

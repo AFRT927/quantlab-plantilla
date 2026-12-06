@@ -1,0 +1,5 @@
+# Proveedor y modelo por defecto del agente (ADR-0009). Cambiar solo vía ADR.
+proveedor: anthropic
+modelo: claude-opus-5-5
+modelo_nombre: Claude Opus 5.5
+adaptadores: [claude]

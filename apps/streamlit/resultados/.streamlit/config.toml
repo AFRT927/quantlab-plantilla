@@ -1,0 +1,15 @@
+# Explorador de resultados: autoriza periodos sellados, así que solo escucha en este PC.
+[server]
+address = "127.0.0.1"
+headless = true
+
+[browser]
+gatherUsageStats = false
+serverAddress = "localhost"
+
+[theme]
+primaryColor = "#257de0"
+
+[client]
+# Sin menú de desarrollador ni botón "Deploy": es una app local de administración.
+toolbarMode = "viewer"

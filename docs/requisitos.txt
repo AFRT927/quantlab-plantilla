@@ -1,0 +1,415 @@
+============================================================================================
+QUANTLAB — DOCUMENTO DE REQUISITOS
+============================================================================================
+
+Versión del documento: 1.0 · Harness de referencia: 0.12.0 · Fecha: 2026-12-03
+
+Este documento fija lo que QuantLab debe cumplir. Cada requisito tiene un identificador
+estable (REQ-NN), un criterio de aceptación verificable, la decisión que lo justifica (ADR)
+y la fase en que se construye. Un requisito solo cambia mediante un ADR nuevo.
+
+Estados: ✅ cumplido · 🟡 parcial · ⏳ pendiente (se indica la fase)
+
+A. PRINCIPIOS GENERALES
+-----------------------
+
+ID     | Requisito       | Criterio de       | ADR             | Fase      | Estado
+       |                 | aceptación        |                 |           |
+-------+-----------------+-------------------+-----------------+-----------+----------------
+REQ-01 | Todo el trabajo | Toda operación    | 0001            | —         | ✅
+       | se dirige       | habitual tiene    |                 |           |
+       | conversando con | una instrucción   |                 |           |
+       | el agente, sin  | en lenguaje       |                 |           |
+       | procesos        | natural           |                 |           |
+       | manuales fuera  | documentada en el |                 |           |
+       | de él           | manual            |                 |           |
+
+REQ-02 | Uso posible por | Ninguna tarea     | 0014, 0023      | 2         | ✅
+       | personas que no | habitual exige    |                 |           |
+       | programan       | escribir código;  |                 |           |
+       |                 | las que hoy       |                 |           |
+       |                 | exigen un comando |                 |           |
+       |                 | tendrán un botón  |                 |           |
+       |                 | en la app de      |                 |           |
+       |                 | administración    |                 |           |
+
+REQ-03 | Portabilidad    | Clonar + ejecutar | 0001, 0004,     | —         | ✅
+       | entre PCs       | el instalador +   | 0022, 0027      |           |
+       | Windows         | aportar la llave  |                 |           |
+       |                 | deja el           |                 |           |
+       |                 | laboratorio       |                 |           |
+       |                 | idéntico; la raíz |                 |           |
+       |                 | del repositorio   |                 |           |
+       |                 | es la raíz del    |                 |           |
+       |                 | laboratorio       |                 |           |
+
+REQ-04 | Instalar,       | Ejecutar el       | 0004            | —         | ✅
+       | actualizar y    | instalador en un  |                 |           |
+       | reparar con un  | PC vacío, parcial |                 |           |
+       | doble clic,     | o completo da el  |                 |           |
+       | idempotente     | mismo estado      |                 |           |
+       |                 | final             |                 |           |
+
+REQ-05 | Blindaje ante   | Herramientas y    | 0005            | —         | ✅
+       | actualizaciones | Python con        |                 |           |
+       | de Windows      | versión fija      |                 |           |
+       |                 | verificada por    |                 |           |
+       |                 | SHA256;           |                 |           |
+       |                 | autorreparación   |                 |           |
+       |                 | ante cambios de   |                 |           |
+       |                 | ruta, usuario o   |                 |           |
+       |                 | Python            |                 |           |
+
+REQ-06 | Convivencia con | El instalador no  | 0006, 0007,     | —         | ✅
+       | software        | modifica lo       | 0008            |           |
+       | preinstalado    | existente; los    |                 |           |
+       | (Python,        | kernels y apps    |                 |           |
+       | Jupyter,        | del laboratorio   |                 |           |
+       | Streamlit,      | funcionan         |                 |           |
+       | Obsidian...)    | aislados          |                 |           |
+
+REQ-07 | Actualizar      | Migraciones       | 0011, 0023      | 2         | ✅
+       | sobre versiones | numeradas,        |                 |           |
+       | antiguas sin    | aplicadas en      |                 |           |
+       | romper nada     | orden, con        |                 |           |
+       |                 | respaldo previo   |                 |           |
+       |                 | automático y      |                 |           |
+       |                 | reversión ante    |                 |           |
+       |                 | fallo             |                 |           |
+
+REQ-08 | Funciona en     | Perfil de         | 0010, 0023      | 2, 4      | 🟡 (perfil y
+       | cualquier PC    | hardware          |                 |           | mínimos listos;
+       | Windows que     | detectado al      |                 |           | la biblioteca
+       | cumpla los      | instalar; mismos  |                 |           | corre en CPU en
+       | mínimos, con o  | resultados en CPU |                 |           | cualquier PC;
+       | sin GPU NVIDIA  | y GPU; aviso      |                 |           | la variante con
+       |                 | claro si no se    |                 |           | GPU NVIDIA
+       |                 | cumplen los       |                 |           | queda
+       |                 | mínimos           |                 |           | pendiente,
+       |                 |                   |                 |           | ADR-0028)
+
+REQ-09 | Agnóstico al    | Núcleo del        | 0009            | 0.7.0 y 2 | 🟡
+       | modelo de IA;   | harness en        |                 |           |
+       | Claude Opus 5.5 | formatos abiertos |                 |           |
+       | por defecto     | (AGENTS.md, Agent |                 |           |
+       |                 | Skills, MCP);     |                 |           |
+       |                 | adaptadores por   |                 |           |
+       |                 | proveedor         |                 |           |
+       |                 | generados; cambio |                 |           |
+       |                 | de proveedor con  |                 |           |
+       |                 | un comando        |                 |           |
+
+REQ-10 | El harness      | Todo cambio con   | 0001            | —         | ✅
+       | evoluciona de   | ADR, versión      |                 |           |
+       | forma           | semántica,        |                 |           |
+       | controlada y    | changelog y       |                 |           |
+       | trazable        | evaluaciones      |                 |           |
+
+REQ-41 | Pruebas         | GitHub Actions    | 0030            | 5         | ✅
+       | automáticas en  | corre el revisor  |                 |           |
+       | Windows en cada | de secretos y las |                 |           |
+       | cambio          | pruebas de        |                 |           |
+       |                 | qlcore, qlrag y   |                 |           |
+       |                 | lab con           |                 |           |
+       |                 | MetaTrader y      |                 |           |
+       |                 | modelos simulados |                 |           |
+
+REQ-42 | Respaldo        | Respaldo semanal  | 0013, 0030      | 5         | 🟡 (se crea con
+       | programado      | automático, solo  |                 |           | el instalador;
+       |                 | si hay carpeta de |                 |           | se confirma en
+       |                 | destino y algo    |                 |           | el diagnóstico)
+       |                 | cambió            |                 |           |
+
+REQ-43 | Migrar a otro   | Total: el         | 0013, 0034      | 5         | 🟡 (probado con
+       | PC en dos       | instalador        |                 |           | pruebas
+       | modalidades     | encuentra y       |                 |           | automáticas; se
+       |                 | restaura solo los |                 |           | confirma en la
+       |                 | respaldos de este |                 |           | primera
+       |                 | laboratorio.      |                 |           | migración real)
+       |                 | Limpia: lab       |                 |           |
+       |                 | plantilla copia   |                 |           |
+       |                 | solo la           |                 |           |
+       |                 | tecnología, sin   |                 |           |
+       |                 | contenido ni      |                 |           |
+       |                 | historial, y se   |                 |           |
+       |                 | bloquea si        |                 |           |
+       |                 | detecta secretos  |                 |           |
+       |                 | o identificadores |                 |           |
+       |                 | propios           |                 |           |
+
+B. SEGURIDAD
+------------
+
+ID     | Requisito           | Criterio de         | ADR        | Fase | Estado
+       |                     | aceptación          |            |      |
+-------+---------------------+---------------------+------------+------+--------------------
+REQ-11 | Credenciales MT5    | Solo texto cifrado  | 0002, 0006 | —    | ✅
+       | versionadas en      | en el repositorio;  |            |      |
+       | GitHub, cifradas    | la llave nunca en   |            |      |
+       |                     | el repositorio; el  |            |      |
+       |                     | agente no puede     |            |      |
+       |                     | descifrar           |            |      |
+
+REQ-12 | Gestión completa de | Agregar,            | 0002, 0023 | 2    | ✅
+       | credenciales        | actualizar,         |            |      |
+       |                     | eliminar cuentas y  |            |      |
+       |                     | rotar la llave sin  |            |      |
+       |                     | conocimientos       |            |      |
+       |                     | técnicos            |            |      |
+
+REQ-13 | El agente nunca     | Las herramientas de | 0021, 0024 | 3    | ✅ (sin funciones de
+       | opera cuentas       | MT5 solo operan en  |            |      | orden; forward-test
+       | reales              | el probador o en    |            |      | exige demo
+       |                     | cuentas marcadas    |            |      | verificado por el
+       |                     | como demo; bloqueo  |            |      | servidor)
+       |                     | técnico, no solo    |            |      |
+       |                     | una regla           |            |      |
+
+REQ-14 | Código externo      | Importación con     | 0008       | —    | ✅
+       | revisado antes de   | procedencia, huella |            |      |
+       | ejecutarse          | y escaneo de        |            |      |
+       |                     | riesgos; revisión   |            |      |
+       |                     | explicada al        |            |      |
+       |                     | usuario             |            |      |
+
+REQ-40 | Ningún secreto      | Revisor automático  | 0030       | 5    | ✅
+       | llega a GitHub por  | antes de cada       |            |      |
+       | error               | commit (llaves,     |            |      |
+       |                     | contraseñas,        |            |      |
+       |                     | logins, archivos de |            |      |
+       |                     | secrets/ sin        |            |      |
+       |                     | cifrar); notebooks  |            |      |
+       |                     | sin salidas al      |            |      |
+       |                     | subirlos            |            |      |
+
+C. CONOCIMIENTO: WIKI, ESTUDIO Y RAG
+------------------------------------
+
+ID     | Requisito          | Criterio de          | ADR        | Fase  | Estado
+       |                    | aceptación           |            |       |
+-------+--------------------+----------------------+------------+-------+-------------------
+REQ-15 | Wiki en markdown,  | Páginas en prosa,    | 0003       | —     | ✅
+       | legible por        | con plantillas,      |            |       |
+       | humanos, mantenida | índice, bitácora y   |            |       |
+       | por el agente      | grafo en Obsidian    |            |       |
+
+REQ-16 | Exactitud: toda    | Cita (fuente,        | 0003       | —     | ✅
+       | afirmación citada  | página) o etiqueta [ |            |       |
+       | o marcada          | inferencia]/[hipótes |            |       |
+       |                    | is]/[opinión del     |            |       |
+       |                    | usuario]; auditoría  |            |       |
+       |                    | lo verifica          |            |       |
+
+REQ-17 | Edición segura de  | Crear, corregir,     | 0008       | —     | ✅
+       | información        | fusionar, renombrar  |            |       |
+       | específica         | y archivar sin       |            |       |
+       |                    | romper enlaces ni    |            |       |
+       |                    | perder historial     |            |       |
+
+REQ-18 | Consultar y        | Skill estudio:       | 0020       | 0.7.0 | ✅
+       | estudiar sin       | explica, relaciona   |            |       |
+       | ejecutar           | con wiki, RAG y      |            |       |
+       | experimentos ni    | experimentos, separa |            |       |
+       | código             | el origen de cada    |            |       |
+       |                    | afirmación; no       |            |       |
+       |                    | ejecuta nada salvo   |            |       |
+       |                    | pedido expreso       |            |       |
+
+REQ-19 | Separación entre   | Resultados de        | 0019, 0024 | 3     | ✅
+       | fuentes, evidencia | experimentos fuera   |            |       |
+       | y conocimiento     | de la wiki; en la    |            |       |
+       |                    | wiki solo prosa y un |            |       |
+       |                    | bloque de resultados |            |       |
+       |                    | generado             |            |       |
+       |                    | automáticamente      |            |       |
+
+REQ-20 | RAG sobre los      | Búsqueda híbrida con | 0012, 0028 | 4     | ✅ (validado en
+       | libros en PDF,     | reordenador;         |            |       | Windows con lab
+       | complementario a   | resultados citados   |            |       | biblioteca
+       | la wiki            | (libro, página); la  |            |       | prueba-humo,
+       |                    | wiki se consulta     |            |       | 2026-12-03)
+       |                    | primero              |            |       |
+
+REQ-21 | Ingesta automática | Un PDF dejado en la  | 0012, 0028 | 4     | ✅ (vigilante como
+       | de PDFs            | bandeja queda        |            |       | tarea de Windows;
+       |                    | indexado sin         |            |       | validado con la
+       |                    | intervención;        |            |       | prueba de humo)
+       |                    | procesos             |            |       |
+       |                    | idempotentes por     |            |       |
+       |                    | huella; páginas      |            |       |
+       |                    | dudosas marcadas     |            |       |
+       |                    | para revisión        |            |       |
+
+REQ-22 | Fórmulas, tablas e | Fórmulas a LaTeX,    | 0012, 0028 | 4     | ✅ (perfil completa
+       | imágenes de los    | tablas               |            |       | elegido por el
+       | libros             | reconstruidas,       |            |       | usuario tras
+       | aprovechadas       | figuras descritas en |            |       | comparar con sus
+       |                    | texto y enlazadas a  |            |       | libros,
+       |                    | la imagen original   |            |       | 2026-12-03)
+
+REQ-23 | Absorción          | Lo recuperado y      | 0012, 0028 | 4     | 🟡 (skills
+       | selectiva del RAG  | valioso se incorpora |            |       | wiki-query,
+       | en la wiki         | con cita durante     |            |       | estudio y
+       |                    | consultas e          |            |       | wiki-ingest usan
+       |                    | investigaciones; la  |            |       | la biblioteca; se
+       |                    | wiki no copia los    |            |       | confirma con el
+       |                    | libros               |            |       | uso)
+
+REQ-24 | RAG portable entre | Respaldo con         | 0013, 0028 | 4     | ✅ (modelos con
+       | PCs                | manifiesto;          |            |       | revisión, SHA256 y
+       |                    | restauración que     |            |       | licencia fijados;
+       |                    | reutiliza lo         |            |       | índice
+       |                    | compatible y         |            |       | reconstruible
+       |                    | regenera lo demás    |            |       | desde _procesado/)
+       |                    | automáticamente      |            |       |
+
+D. INVESTIGACIÓN Y EXPERIMENTOS
+-------------------------------
+
+ID     | Requisito         | Criterio de       | ADR              | Fase | Estado
+       |                   | aceptación        |                  |      |
+-------+-------------------+-------------------+------------------+------+------------------
+REQ-25 | MetaTrader 5      | Descargar datos,  | 0021, 0024       | 3    | ✅ (validado en
+       | automatizado, con | compilar,         |                  |      | Windows con lab
+       | múltiples         | desplegar,        |                  |      | mt5 prueba-humo,
+       | terminales        | backtest y        |                  |      | 2026-12-03)
+       |                   | optimización sin  |                  |      |
+       |                   | intervención      |                  |      |
+       |                   | manual en el      |                  |      |
+       |                   | terminal          |                  |      |
+
+REQ-26 | Granularidad      | Granularidad      | 0018, 0024       | 3    | ✅
+       | mínima de tick o  | declarada en el   |                  |      |
+       | de 1 minuto       | pre-registro y    |                  |      |
+       |                   | respetada en      |                  |      |
+       |                   | datos y probador; |                  |      |
+       |                   | confirmación con  |                  |      |
+       |                   | ticks para        |                  |      |
+       |                   | estrategias       |                  |      |
+       |                   | sensibles a lo    |                  |      |
+       |                   | que ocurre dentro |                  |      |
+       |                   | de la vela        |                  |      |
+
+REQ-27 | Tres periodos:    | Fechas fijadas en | 0015, 0024       | 3    | ✅
+       | in-sample,        | el pre-registro,  |                  |      |
+       | out-of-sample y   | antes de ver      |                  |      |
+       | hold-out          | datos             |                  |      |
+
+REQ-28 | Hold-out sellado, | Bloqueo técnico   | 0015, 0024       | 3    | ✅ (sellado
+       | usado una sola    | de acceso a sus   |                  |      | técnico global;
+       | vez, decide si    | fechas hasta      |                  |      | autorización por
+       | hay edge          | autorización;     |                  |      | el usuario)
+       |                   | apertura          |                  |      |
+       |                   | registrada;       |                  |      |
+       |                   | registro global   |                  |      |
+       |                   | de uso por        |                  |      |
+       |                   | instrumento       |                  |      |
+
+REQ-29 | Out-of-sample     | Una evaluación    | 0016, 0024, 0030 | 3    | 🟡 (implementado
+       | usado una vez;    | obligatoria y     |                  |      | en 0.11.0; se
+       | más usos          | libre (nunca      |                  |      | valida con lab
+       | limitados y       | queda virgen;     |                  |      | mt5 prueba-humo,
+       | desinflados       | nadie mira sus    |                  |      | paso 14)
+       |                   | datos antes);     |                  |      |
+       |                   | usos adicionales  |                  |      |
+       |                   | solo si el        |                  |      |
+       |                   | usuario insiste,  |                  |      |
+       |                   | tope 3; DSR en el |                  |      |
+       |                   | in-sample siempre |                  |      |
+       |                   | y en el OOS desde |                  |      |
+       |                   | el segundo uso    |                  |      |
+
+REQ-30 | Protección contra | Prueba de         | 0017, 0024, 0030 | 5    | 🟡 (truncamiento
+       | sesgos, en        | truncamiento      |                  |      | automático y
+       | especial el de    | obligatoria;      |                  |      | puerta de salida
+       | anticipación      | lista de          |                  |      | por código; se
+       |                   | verificación      |                  |      | valida con lab
+       |                   | anti-sesgos       |                  |      | mt5 prueba-humo,
+       |                   | completa; puerta  |                  |      | paso 12)
+       |                   | de salida que     |                  |      |
+       |                   | impide concluir   |                  |      |
+       |                   | "hay edge" sin    |                  |      |
+       |                   | ellas             |                  |      |
+
+REQ-31 | Registro de       | Cada corrida con  | 0019, 0024       | 3    | ✅
+       | resultados        | estrategia,       |                  |      |
+       | estructurado y    | parámetros,       |                  |      |
+       | trazable          | commit, huella de |                  |      |
+       |                   | datos, periodo,   |                  |      |
+       |                   | granularidad,     |                  |      |
+       |                   | costos y métricas |                  |      |
+       |                   | por portafolio,   |                  |      |
+       |                   | instrumento y     |                  |      |
+       |                   | temporalidad      |                  |      |
+
+REQ-32 | Estrategias mono  | Universo          | 0019, 0024       | 3    | ✅
+       | y multi-activo    | declarado con     |                  |      |
+       | con un mismo      | instrumentos,     |                  |      |
+       | esquema           | temporalidades y  |                  |      |
+       |                   | papel de cada uno |                  |      |
+
+REQ-33 | Notebooks y apps  | Creación e        | 0007, 0008       | —    | ✅
+       | Streamlit,        | importación con   |                  |      |
+       | propios y         | entorno y kernel  |                  |      |
+       | externos,         | correctos         |                  |      |
+       | integrados        |                   |                  |      |
+
+REQ-34 | Explorador de     | App que compara   | 0019, 0024       | 3    | ✅
+       | resultados        | corridas, curvas  |                  |      |
+       |                   | y métricas por    |                  |      |
+       |                   | activo,           |                  |      |
+       |                   | temporalidad y    |                  |      |
+       |                   | periodo           |                  |      |
+
+REQ-39 | Sensibilidad de   | Spread histórico  | 0030, 0031       | 5    | 🟡 (implementado;
+       | la estrategia al  | multiplicado por  |                  |      | se valida con lab
+       | spread            | encima y por      |                  |      | mt5 prueba-humo,
+       |                   | debajo, con       |                  |      | paso 13)
+       |                   | factor de         |                  |      |
+       |                   | quiebre: método   |                  |      |
+       |                   | rápido por        |                  |      |
+       |                   | defecto           |                  |      |
+       |                   | (recalcula cada   |                  |      |
+       |                   | operación) y      |                  |      |
+       |                   | exacto opcional   |                  |      |
+       |                   | (símbolos         |                  |      |
+       |                   | personalizados de |                  |      |
+       |                   | MT5)              |                  |      |
+
+E. APP DE ADMINISTRACIÓN
+------------------------
+
+ID     | Requisito                 | Criterio de aceptación     | ADR        | Fase | Estado
+-------+---------------------------+----------------------------+------------+------+-------
+REQ-35 | El laboratorio funciona   | Toda la lógica vive en lab | 0014, 0023 | 2    | ✅
+       | con la app cerrada        | y en archivos; procesos de |            |      |
+       |                           | fondo como tareas de       |            |      |
+       |                           | Windows                    |            |      |
+
+REQ-36 | La app incluye el manual  | Manual navegable y con     | 0014, 0023 | 2    | ✅
+       | completo                  | buscador, leído del mismo  |            |      |
+       |                           | archivo del repositorio    |            |      |
+
+REQ-37 | La app muestra consumo de | Disco total y por parte    | 0014, 0023 | 2    | ✅
+       | disco y memoria           | del laboratorio; RAM       |            |      |
+       |                           | total, del laboratorio y   |            |      |
+       |                           | por proceso                |            |      |
+
+REQ-38 | La app concentra la       | Estado, credenciales,      | 0014, 0023 | 2    | ✅
+       | configuración             | terminales, biblioteca,    |            |      |
+       |                           | respaldo y modelo de IA,   |            |      |
+       |                           | con botones                |            |      |
+
+REQUISITOS MÍNIMOS DE HARDWARE (PRELIMINARES; SE CONFIRMAN CON LA PRUEBA DE HUMO DE LA FASE 4 EN EL PC DEL USUARIO)
+-------------------------------------------------------------------------------------------------------------------
+
+Recurso     | Laboratorio básico         | Con RAG y extracción de fórmulas
+------------+----------------------------+--------------------------------------------------
+Sistema     | Windows 10 u 11 de 64 bits | Windows 10 u 11 de 64 bits
+RAM         | 8 GB                       | 16 GB recomendados
+
+Disco libre | 20 GB + datos              | 20 GB + datos + ~9 GB (entorno y modelos de la
+            |                            | biblioteca) + ~3× el tamaño de la biblioteca
+
+GPU         | No necesaria               | No necesaria (la versión 0.10.0 usa la CPU; la
+            |                            | aceleración con GPU NVIDIA está pendiente)

@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Wrapper para Git Bash (la terminal de Claude Code en Windows). Usa el toolchain hermético.
+ROOT="$(cd "$(dirname "$0")" && pwd)"
+if [ -x "$ROOT/.tools/bin/uv.exe" ]; then UV="$ROOT/.tools/bin/uv.exe"
+elif [ -x "$ROOT/.tools/bin/uv" ]; then UV="$ROOT/.tools/bin/uv"
+else echo "[QuantLab] Falta el toolchain. Ejecuta QuantLab-Setup.cmd"; exit 1; fi
+export PATH="$ROOT/.tools/bin:$PATH"
+export UV_PYTHON_INSTALL_DIR="$ROOT/.tools/python"
+export UV_PYTHON_PREFERENCE=only-managed
+export UV_PYTHON="$(tr -d '[:space:]' < "$ROOT/.python-version")"
+export UV_CACHE_DIR="${LOCALAPPDATA:-$HOME/.cache}/QuantLab/uv-cache"
+export UV_NO_CONFIG=1
+export SOPS_AGE_KEY_FILE="${APPDATA:-$HOME/.config}/QuantLab/age/keys.txt"
+export QUANTLAB_ROOT="$ROOT"
+unset PYTHONPATH PYTHONHOME PYTHONSTARTUP VIRTUAL_ENV CONDA_PREFIX JUPYTER_PATH JUPYTER_CONFIG_DIR
+export PYTHONNOUSERSITE=1
+exec "$UV" run --quiet --project "$ROOT/tools/lab" lab "$@"
